@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-light-primary: #F8FAFC;
+    --color-light-secondary: #334155;
+    --color-light-accent: oklch(76.9% 0.188 70.08);
+
+    --color-dark-primary: #030712;
+    --color-dark-secondary: #CBD5E1;
+    --color-dark-accent: oklch(75% 0.183 55.934);
+}
+
+html{
+    @apply bg-light-primary text-light-secondary dark:bg-dark-primary dark:text-dark-secondary;
+    scroll-padding-top: 10vh;
+    scroll-behavior: smooth;
+}
+
+body{
+    @apply font-sans overflow-x-hidden
+}
+
+@utility transition-element{
+    @apply transition-all duration-300
+}
+
+@utility light-shadow{
+    @apply shadow-[0_4px_6px_rgba(0,0,0,0.1)]
+}
+
+@utility dark-shadow{
+    @apply shadow-[0_4px_6px_rgba(56,189,248,0.15)]
+}
+
+@utility btn-wBg{
+    @apply px-5 py-3 rounded-lg bg-light-accent dark:bg-dark-accent font-semibold;
+}
+
+@utility btn-woBg{
+    @apply px-5 py-3 rounded-lg border border-light-accent dark:border-dark-accent font-semibold;
+}
+
+@utility section-title{
+    @apply text-2xl font-bold sm:text-3xl lg:text-5xl xl:text-6xl;
+}
+
+@utility section-text{
+    @apply mt-5 sm:text-lg lg:text-xl
+}
+
+@utility mini-section-title{
+    @apply text-lg sm:text-xl lg:text-2xl italic font-semibold text-light-accent dark:text-dark-accent;
+}
+
+.custom-container {
+    @apply px-5 mx-auto;
+    width: 100%;
+    @media (width >=40rem
+
+        /* 640px */
+    ) {
+        max-width: 40rem
+            /* 640px */
+        ;
+    }
+
+    @media (width >=48rem
+
+        /* 768px */
+    ) {
+        max-width: 48rem
+            /* 768px */
+        ;
+    }
+
+    @media (width >=64rem
+
+        /* 1024px */
+    ) {
+        max-width: 64rem
+            /* 1024px */
+        ;
+    }
+
+    @media (width >=80rem
+
+        /* 1280px */
+    ) {
+        max-width: 80rem
+            /* 1280px */
+        ;
+    }
+}
